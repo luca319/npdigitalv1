@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketerWiki - Study Guide</title>
+    <!-- Tailwind CSS for Styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- React & Babel for Logic -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .prose table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.875rem; border: 1px solid #e2e8f0; }
+        .prose th, .prose td { padding: 0.75rem; border: 1px solid #e2e8f0; text-align: left; }
+        .prose th { background-color: #f8fafc; font-weight: 700; }
+        .prose blockquote { border-left: 4px solid #cbd5e1; padding-left: 1rem; margin-left: 0; font-style: italic; color: #475569; }
+        /* Selection color */
+        ::selection { background: #dbeafe; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useMemo, useEffect } = React;
+
+        const STUDY_DATA = [
+          {
+            section: "SECTION 1: METRICS & CALCULATIONS",
+            items: [
+              {
+                id: "q1",
+                question: "1. How do you calculate ROAS?",
+                answer: `Formula: ROAS = Revenue ÷ Ad Spend
+Example:
+Ad Spend: RM10,000
+Revenue Generated: RM42,000
+ROAS: RM42,000 ÷ RM10,000 = 4.2x
+Important notes:
+ROAS is a ratio, usually expressed as "4.2x" or "420%"
+It measures advertising efficiency — how much revenue per ringgit spent
+Platform ROAS (Facebook, Google) may differ from actual ROAS due to attribution
+Follow-up they might ask: "Do you trust platform-reported ROAS?"
+"Not blindly. I always cross-check with Google Analytics and CRM/sales data. Platforms tend to over-report because they use their own attribution. I use UTM tracking and compare platform conversions vs GA conversions vs actual sales to get a true picture."`
+              },
+              {
+                id: "q2",
+                question: "2. What's the difference between ROAS and ROI?",
+                answer: `Metric | Formula | What It Measures
+ROAS | Revenue ÷ Ad Spend | Advertising efficiency only
+ROI | (Profit - Cost) ÷ Cost × 100 | Overall profitability
+
+Example:
+Revenue: RM42,000
+Ad Spend: RM10,000
+Product Cost (COGS): RM20,000
+Other Costs: RM5,000
+ROAS: RM42,000 ÷ RM10,000 = 4.2x
+ROI: (RM42,000 - RM10,000 - RM20,000 - RM5,000) ÷ RM35,000 × 100 = 20%
+"ROAS looks great at 4.2x, but ROI shows actual profit margin. A campaign can have high ROAS but low ROI if product margins are thin. That's why I always ask clients about their margins before setting ROAS targets."`
+              },
+              {
+                id: "q3",
+                question: "3. How do you calculate Customer Acquisition Cost (CAC)?",
+                answer: `Formula: CAC = Total Marketing Spend ÷ Number of Customers Acquired
+Example:
+Monthly spend: RM40,000
+New customers: 80
+CAC: RM40,000 ÷ 80 = RM500
+Important distinctions:
+CAC = Cost per actual customer (purchase/sign-up completed)
+CPL = Cost per lead (not yet converted)
+CPA = Cost per action (could be lead, purchase, or other action)
+Follow-up: "How do you know if CAC is good or bad?"
+"I compare it against Customer Lifetime Value (LTV). The rule of thumb is LTV:CAC ratio should be at least 3:1. If a customer's LTV is RM1,500 and CAC is RM500, that's 3:1 — healthy. If CAC exceeds LTV, you're losing money on every customer."`
+              },
+              {
+                id: "q4",
+                question: "4. What's a good ROAS? How do you determine benchmarks?",
+                answer: `"There's no universal 'good' ROAS — it depends on margins."
+Framework:
+Break-even ROAS = 1 ÷ Profit Margin
+If margin is 50%, break-even ROAS = 1 ÷ 0.5 = 2x
+If margin is 25%, break-even ROAS = 1 ÷ 0.25 = 4x
+
+Profit Margin | Break-even ROAS | Target ROAS (with profit)
+70% | 1.4x | 2x+
+50% | 2x | 3x+
+30% | 3.3x | 4x+
+20% | 5x | 6x+
+
+"I always ask the client: What's your gross margin? What's your target profit margin on ads? Then I work backwards to set ROAS targets. A 3x ROAS for one client might be amazing, for another it might be break-even."
+Industry benchmarks (general):
+E-commerce: 3x - 5x
+Lead gen: 5x - 10x (higher because revenue per lead is calculated on closed deals)
+B2B: 5x - 8x
+Luxury/High ticket: 2x - 4x (higher AOV compensates)`
+              },
+              {
+                id: "q5",
+                question: "5. Explain the difference between CPM, CPC, CPA, and CPL",
+                answer: `Metric | Full Name | Formula | When to Use
+CPM | Cost Per Mille (1,000 impressions) | (Spend ÷ Impressions) × 1,000 | Brand awareness, reach campaigns
+CPC | Cost Per Click | Spend ÷ Clicks | Traffic campaigns, when optimizing for visits
+CPA | Cost Per Action/Acquisition | Spend ÷ Actions | Conversion campaigns, e-commerce
+CPL | Cost Per Lead | Spend ÷ Leads | Lead generation campaigns
+
+Example with RM10,000 spend:
+500,000 impressions → CPM = RM20
+5,000 clicks → CPC = RM2
+100 leads → CPL = RM100
+20 purchases → CPA = RM500
+Follow-up: "Which metric matters most?"
+"It depends on the objective. For awareness, I track CPM and reach. For consideration, CPC and CTR. For conversion, CPA or CPL. But ultimately, I optimize towards the metric closest to revenue — CPA or ROAS for e-commerce, CPL and lead quality for lead gen."`
+              },
+              {
+                id: "q6",
+                question: "6. What's the difference between last-click and multi-touch attribution?",
+                answer: `Model | How It Works | Pros | Cons
+Last-Click | 100% credit to final touchpoint before conversion | Simple, easy to implement | Ignores awareness/consideration touchpoints
+First-Click | 100% credit to first touchpoint | Values discovery | Ignores closing touchpoints
+Linear | Equal credit to all touchpoints | Fair distribution | Doesn't account for impact differences
+Time Decay | More credit to touchpoints closer to conversion | Balances journey | Complex to set up
+Position-Based (U-shaped) | 40% first, 40% last, 20% middle | Values discovery + closing | Undervalues mid-funnel
+Data-Driven | AI assigns credit based on actual data | Most accurate | Needs high volume, complex
+
+"Last-click is simple but misleading. If a customer sees a Facebook ad, clicks a Google ad a week later, then converts — last-click gives 100% credit to Google, ignoring Facebook's role in awareness.
+For clients with longer buying cycles or multi-channel strategies, I push for at least position-based or data-driven attribution. In GA4, I use the Model Comparison report to show clients how attribution affects channel performance."
+Follow-up: "What attribution model do you prefer?"
+"For most clients, I start with position-based (40-20-40) as a balance between simplicity and accuracy. For high-volume e-commerce clients, I push for data-driven attribution in GA4 if they have enough conversion data. The key is being consistent — whatever model you choose, stick with it for trend analysis."`
+              }
+            ]
+          },
+          {
+            section: "SECTION 2: GOOGLE ADS",
+            items: [
+              {
+                id: "q7",
+                question: "7. How do you structure a Google Ads account?",
+                answer: `"I follow a hierarchical structure aligned with business goals:"
+ACCOUNT
+└── CAMPAIGN (by objective/product line/geo)
+    └── AD GROUP (by theme/keyword cluster)
+        └── KEYWORDS + ADS
+Best practices:
+Level | Structure Principle
+Campaign | Separate by: objective (Search vs Display), product/service line, geography, budget priority
+Ad Group | Group tightly themed keywords (10-20 keywords max), single theme per ad group
+Keywords | Mix of match types, focus on intent
+Ads | 3+ responsive search ads per ad group, test different messaging
+
+Example for a loan company:
+Campaign: Search - Business Loans - KL
+Ad Group: Business Loan General → keywords: business loan, pinjaman perniagaan
+Ad Group: SME Loan → keywords: SME loan Malaysia, pinjaman PKS
+Ad Group: Fast Approval → keywords: fast business loan, quick loan approval
+Campaign: Search - Personal Loans - KL
+Ad Group: Personal Loan General
+Ad Group: Emergency Loan
+
+Follow-up: "Why not put all keywords in one ad group?"
+"Ad relevance suffers. If I have 'business loan' and 'car loan' in the same ad group, my ad can't be specific to both. Google rewards relevance with better Quality Score, lower CPC, and higher ad rank. Tight theming = better performance."`
+              },
+              {
+                id: "q8",
+                question: "8. How do you approach keyword research?",
+                answer: `"I follow a 5-step process:"
+Step | Action | Tools
+1. Seed keywords | Start with obvious terms from client brief, website, competitors | Brain, client input
+2. Expand | Use tools to find related keywords, long-tail variations | Google Keyword Planner, SEMrush, Ahrefs, Ubersuggest
+3. Competitor analysis | See what competitors are bidding on | SEMrush, SpyFu, Auction Insights
+4. Search intent mapping | Categorize by intent: informational, navigational, transactional | Manual review
+5. Prioritize | Filter by volume, competition, relevance, intent | Spreadsheet analysis
+
+Intent matters most:
+"What is a business loan" → Informational (top funnel, low intent)
+"Business loan Malaysia" → Research (mid funnel)
+"Apply business loan online" → Transactional (high intent, prioritize)
+
+Follow-up: "How many keywords do you start with?"
+"For a new campaign, I start with 50-100 high-intent keywords, grouped into 5-10 ad groups. I'd rather start focused and expand than start broad and waste budget on irrelevant terms. After 2-4 weeks of data, I add winners and cut losers."`
+              },
+              {
+                id: "q9",
+                question: "9. What's the difference between broad match, phrase match, and exact match?",
+                answer: `Match Type | Symbol | How It Works | Example: "business loan"
+Broad Match | none | Loosest — shows for related searches, synonyms, variations | Could match: "company financing," "SME funding," "pinjaman syarikat"
+Phrase Match | "keyword" | Medium — must include meaning of keyword | Matches: "best business loan Malaysia," "apply for business loan"
+Exact Match | [keyword] | Tightest — close variants only | Matches: "business loan," "business loans" (plurals, typos OK)
+
+My approach:
+Start with phrase + exact for control
+Add broad match only with smart bidding and good conversion data
+Always use negative keywords with broad match to prevent waste
+Follow-up: "When would you use broad match?"
+"Only when I have:
+Smart bidding enabled (Target CPA or Target ROAS)
+At least 30+ conversions in the last 30 days for the algorithm to optimize
+Strong negative keyword lists to block irrelevant queries
+Broad match with manual bidding is a budget killer."`
+              },
+              {
+                id: "q10",
+                question: "10. How do you optimize Quality Score in Google Ads?",
+                answer: `"Quality Score has 3 components:"
+Component | Weight | How to Improve
+Expected CTR | High | Write compelling ad copy, use keywords in headlines, test RSAs
+Ad Relevance | Medium | Match ad copy to keyword intent, tight ad groups
+Landing Page Experience | High | Fast load speed, mobile-friendly, relevant content, clear CTA
+
+Tactics I use:
+Include primary keyword in Headline 1
+Use Dynamic Keyword Insertion (DKI) where appropriate
+Ensure landing page content matches ad promise
+Improve page speed (under 3 seconds)
+Create dedicated landing pages, not generic homepage
+Follow-up: "What's a good Quality Score?"
+"7+ is good, 8-10 is excellent. Below 5, I'd investigate urgently — you're paying a premium for low relevance. But I don't obsess over QS — I focus on the inputs (CTR, relevance, landing page) and QS follows."`
+              },
+              {
+                id: "q11",
+                question: "11. Walk me through how you'd audit a Google Ads account",
+                answer: `"I follow a 10-point audit framework:"
+Area | What I Check
+1. Account Structure | Campaign/ad group organization — too broad? Too fragmented?
+2. Conversion Tracking | Is it set up correctly? Firing accurately? Cross-checking with GA4
+3. Campaign Settings | Geo-targeting, bid strategy, networks (Search vs Display mixed?), ad schedule
+4. Keyword Health | Match types, search term report (wasted spend?), negative keywords
+5. Quality Scores | Any below 5? Diagnose why
+6. Ad Copy | RSAs pinned? Enough variations? CTR by ad?
+7. Landing Pages | Relevance, speed, mobile experience, conversion rate
+8. Bid Strategy | Manual vs automated? Sufficient data for smart bidding?
+9. Budget & Pacing | Limited by budget? Impression share?
+10. Performance Trends | CPA/ROAS trends over 30/60/90 days — improving or declining?
+
+Red flags I look for:
+Search and Display in same campaign
+Broad match without smart bidding
+No negative keywords
+Single ad per ad group
+Conversion tracking firing on page load (not actual conversion)
+"Maximize Clicks" bid strategy for conversion campaigns"`
+              }
+            ]
+          },
+          {
+            section: "SECTION 3: FACEBOOK/META ADS",
+            items: [
+              {
+                id: "q12",
+                question: "12. Walk me through how you'd audit a Facebook Ads account",
+                answer: `"Similar framework, adapted for Meta:"
+Area | What I Check
+1. Pixel & Tracking | Is pixel installed? Events firing correctly? CAPI set up?
+2. Account Structure | Campaign → Ad Set → Ad organization, CBO vs ABO
+3. Campaign Objectives | Aligned with actual goals? (Awareness vs Conversions)
+4. Audience Strategy | Overlap between ad sets? Audience size? Exclusions?
+5. Creative Quality | Variety of formats? Video vs static? Refresh frequency?
+6. Ad Fatigue | Frequency above 3? Declining CTR?
+7. Placements | Automatic vs manual? Performance by placement?
+8. Attribution Settings | 7-day click, 1-day view? Consistent?
+9. Budget Allocation | Spend going to best performers?
+10. Performance Trends | CPM, CTR, CPA trends over time
+
+Red flags:
+No exclusions (showing ads to existing customers)
+Audience overlap above 30%
+Frequency above 5 (ad fatigue)
+Only one ad creative running
+Conversion objective but optimizing for link clicks
+No Conversions API (relying only on pixel)"`
+              },
+              {
+                id: "q13",
+                question: "13. How do you approach audience segmentation on Facebook?",
+                answer: `"I segment by temperature and behavior:"
+Temperature | Audience Type | Examples
+Cold | Prospecting — never interacted | Interest-based, Lookalikes, Broad
+Warm | Engaged — some interaction | Website visitors, video viewers, engagers
+Hot | High intent — close to conversion | Add to cart, checkout initiated, leads
+
+My segmentation structure:
+Prospecting (Cold):
+Lookalike 1% (best customers)
+Lookalike 1-3% (expansion)
+Interest-based (industry relevant)
+Broad (with smart creative, no targeting)
+
+Retargeting (Warm/Hot):
+Website visitors 7 days (hottest)
+Website visitors 8-30 days
+Engaged with page/ads 30 days
+Video viewers 50%+
+Add to cart 7 days (highest priority)
+
+Follow-up: "How do you prevent overlap?"
+"I use audience exclusions religiously:
+Prospecting campaigns exclude all website visitors and past purchasers
+Retargeting campaigns exclude recent purchasers (7-30 days)
+I check Audience Overlap tool in Meta to ensure ad sets aren't competing"`
+              },
+              {
+                id: "q14",
+                question: "14. What's a lookalike audience and when would you use it?",
+                answer: `"A lookalike audience is Meta's algorithm finding users similar to a source audience you provide."
+Element | Best Practice
+Source | Past purchasers, high-value customers, email list (minimum 1,000, ideally 5,000+)
+Size | 1% = most similar (best for conversion), 1-3% for scale, 5%+ for reach
+Quality | Garbage in, garbage out — source quality matters
+
+When to use:
+Prospecting campaigns — finding new customers similar to best customers
+Scaling — when interest-based audiences are exhausted
+International expansion — create lookalikes in new markets from home market customers
+
+When NOT to use:
+Source audience too small (<1,000)
+Source is low-quality (all leads, not just buyers)
+Over-relying on single lookalike (diversify sources)"`
+              },
+              {
+                id: "q15",
+                question: "15. How do you set up conversion tracking on Facebook?",
+                answer: `"Two layers — Pixel + Conversions API (CAPI):"
+Layer | What It Does | How to Set Up
+Facebook Pixel | Browser-based tracking via JavaScript | Install base pixel, add event codes for ViewContent, AddToCart, Purchase, Lead
+Conversions API (CAPI) | Server-side tracking (bypasses browser blockers) | Server integration or partner (Shopify, WooCommerce, Google Tag Manager Server)
+
+Events I always set up:
+PageView — base tracking
+ViewContent — product/service page views
+AddToCart — e-commerce
+InitiateCheckout — e-commerce
+Purchase — with value and currency
+Lead — form submissions
+CompleteRegistration — sign-ups
+"Since iOS 14.5, pixel-only tracking misses 30-40% of conversions. I always implement CAPI alongside pixel for redundancy. I also verify with Events Manager → Test Events tool."`
+              },
+              {
+                id: "q16",
+                question: "16. What's the Facebook Pixel and how does it work?",
+                answer: `"The Facebook Pixel is a piece of JavaScript code that:
+Tracks user behavior on your website
+Sends data back to Meta for attribution, optimization, and audience building
+Enables conversion tracking, retargeting, and lookalike creation"
+
+How it works:
+User clicks ad → Lands on website → Pixel fires PageView
+User views product → Pixel fires ViewContent
+User adds to cart → Pixel fires AddToCart
+User purchases → Pixel fires Purchase (with value)
+
+"This data feeds back to Meta, which uses it to:
+Attribute conversions to ads
+Optimize delivery to users likely to convert
+Build retargeting audiences (website visitors, cart abandoners)
+Create lookalikes from converters"
+
+Follow-up: "What about iOS 14 and privacy changes?"
+"iOS 14.5 introduced App Tracking Transparency, which blocks pixel tracking unless users opt in. Only ~25% opt in. To mitigate:
+Implement Conversions API (server-side, not blocked)
+Verify domain in Business Manager
+Prioritize 8 conversion events (Aggregated Event Measurement)
+Use UTM + GA4 as backup source of truth
+Extend attribution window lookback where needed"`
+              },
+              {
+                id: "q17",
+                question: "17. How do you approach retargeting strategy?",
+                answer: `Segment | Timeframe | Priority | Messaging
+Cart Abandoners | 1-7 days | Highest | "Complete your order" + incentive
+Product Viewers | 1-7 days | High | Dynamic product ads showing what they viewed
+Product Viewers | 8-14 days | Medium | Broader product range, social proof
+Website Visitors | 1-14 days | Medium | Brand story, testimonials
+Website Visitors | 15-30 days | Lower | Re-engage with new offer
+Engaged (video, social) | 30 days | Lower | Move to website
+
+Principles:
+Recency matters — 1-7 day visitors convert much higher than 30 day
+Match message to action — cart abandoners need urgency, browsers need education
+Frequency cap — don't stalk users (cap at 3-5 impressions per day)
+Exclude converters — don't waste budget on people who already bought`
+              },
+              {
+                id: "q18",
+                question: "18. What's the difference between prospecting and retargeting campaigns?",
+                answer: `Aspect | Prospecting | Retargeting
+Audience | Cold — never interacted | Warm/Hot — visited site, engaged
+Objective | Awareness, new customer acquisition | Conversion, close the sale
+Cost | Higher CPA (cold traffic) | Lower CPA (warm traffic)
+Scale | Large audiences (millions) | Small audiences (thousands)
+Creative | Brand intro, value proposition | Product-specific, urgency, offers
+Budget % | 60-80% (feeds the funnel) | 20-40% (converts the funnel)
+
+"Common mistake: Clients see retargeting has 5x ROAS and want to put all budget there. But retargeting audiences are small and get exhausted. Without prospecting feeding new visitors, the retargeting pool dries up. I usually start with 70% prospecting, 30% retargeting, and adjust based on funnel health."`
+              },
+              {
+                id: "q19",
+                question: "19. How do you prevent audience fatigue?",
+                answer: `"Audience fatigue = same people seeing same ad too many times → declining performance"
+Warning signs:
+Frequency > 3-5
+CTR declining week over week
+CPA increasing
+Negative comments on ads
+
+How I prevent it:
+Tactic | How
+Refresh creatives | New ads every 2-4 weeks, or when frequency hits 3
+Rotate formats | Cycle between static, video, carousel, UGC
+Expand audiences | Add new interests, lookalikes, or go broader
+Frequency caps | Set in ad set (especially retargeting)
+Exclude recent converters | They don't need to see more ads
+Dayparting | Reduce impressions during low-converting hours
+
+"For retargeting especially, I keep frequency tight — max 2-3 per day. For prospecting, I monitor weekly and refresh creative when CTR drops 20% from peak."`
+              },
+              {
+                id: "q20",
+                question: "20. How do you decide budget allocation across channels?",
+                answer: `"I use a framework based on funnel stage, historical data, and testing:"
+Step 1: Start with business objective
+Brand awareness → heavier on social, display, video
+Lead gen → Google Search + Meta Lead Ads
+E-commerce → Google Shopping + Meta + Retargeting
+
+Step 2: Historical performance
+If Google delivers CPA of RM80 and Facebook delivers RM120 → weight towards Google
+But consider volume — Google may cap out, Facebook scales better
+
+Step 3: Funnel allocation
+Funnel Stage | % of Budget | Channels
+Awareness | 10-20% | YouTube, Display, Facebook (reach)
+Consideration | 20-30% | Facebook (traffic), Google Display, Content
+Conversion | 50-60% | Google Search, Facebook (conversions), Retargeting
+
+Step 4: Test & iterate
+Start with hypothesis (e.g., 60% Google, 40% Facebook)
+Run for 2-4 weeks
+Reallocate based on CPA/ROAS by channel
+Retest quarterly as performance shifts
+
+"I don't set and forget. I review channel mix monthly and shift budget to winners. The key is having consistent attribution to compare apples to apples."`
+              },
+              {
+                id: "q21",
+                question: "21. How do you approach A/B testing for ads?",
+                answer: `"I follow a structured testing framework:"
+Rule 1: Test one variable at a time
+If testing headline AND image simultaneously, you won't know which caused the change
+
+What to test (priority order):
+Priority | Variable | Impact
+1 | Creative/Image/Video | Highest — visuals stop the scroll
+2 | Hook/Headline | High — first thing they read
+3 | Offer/CTA | High — drives action
+4 | Copy length | Medium — short vs long
+5 | Format | Medium — static vs video vs carousel
+6 | Audience | Variable — once creative is optimized
+
+My process:
+Step | Action
+1 | Define hypothesis: "Video will outperform static because our product needs demonstration"
+2 | Create 2 variants (control vs test) with ONLY one difference
+3 | Split budget equally or use Meta's A/B test tool
+4 | Run until statistically significant (usually 1,000+ impressions per variant, 100+ conversions total)
+5 | Declare winner, implement, move to next test
+"I test continuously. There's no 'done' — winner of this week becomes control for next test."`
+              },
+              {
+                id: "q22",
+                question: "22. What makes a good ad creative?",
+                answer: `"I use the Hook → Problem → Solution → Proof → CTA framework:"
+Element | Purpose | Example
+Hook (first 3 sec) | Stop the scroll | Bold visual, movement, face, text overlay
+Problem | Identify pain point | "Tired of wasting money on ads that don't convert?"
+Solution | Present your offer | "Our system guarantees 3x ROAS or your money back"
+Proof | Build credibility | Testimonial, case study, numbers
+CTA | Tell them what to do | "Click to get your free audit"
+
+Creative best practices:
+Do | Don't
+Mobile-first (80%+ traffic is mobile) | Design for desktop first
+Text on image (capture no-sound viewers) | Rely on audio only
+Face in thumbnail (increases CTR 30%+) | Generic stock photos
+Bright, contrasting colors | Blend into feed
+Show product in use | Just show product alone
+UGC style (native, authentic) | Over-produced corporate video
+
+"The best-performing ad often isn't the 'prettiest' — it's the most relevant and thumb-stopping. I've seen iPhone-shot testimonials outperform RM50K productions."`
+              },
+              {
+                id: "q23",
+                question: "23. How do you write effective ad copy?",
+                answer: `"I follow the AIDA framework adapted for social:"
+Element | Purpose | Tactics
+Attention | First line must hook | Question, bold claim, stat, emoji
+Interest | Build relevance | Address their problem/desire
+Desire | Make them want it | Benefits (not features), social proof
+Action | Clear CTA | "Click to learn more," "Shop now," "Get your free X"
+
+Short copy (for impulse/low-ticket):
+🔥 50% OFF — Today Only Free shipping on all orders Shop now before it's gone → [link]
+
+Long copy (for high-ticket/B2B):
+Struggling to get quality leads for your business?
+We helped [Client] generate 3,200 qualified leads in 30 days — at 47% lower cost than their previous agency.
+Here's how: ✅ Precision targeting based on buyer behavior ✅ Landing pages that convert at 38% (3x industry average) ✅ Full-funnel strategy from awareness to close
+Ready to see results like this? Click below to get your free strategy session → [link]
+
+Tips:
+Lead with benefit, not feature
+Use "you" more than "we"
+Include numbers (specific > vague)
+Break up text for readability
+Match tone to platform (LinkedIn ≠ TikTok)"`
+              },
+              {
+                id: "q24",
+                question: "24. What's your process for landing page optimization?",
+                answer: `"I audit against conversion best practices and then test systematically:"
+Audit checklist:
+Element | Best Practice
+Headline | Matches ad promise, clear value proposition
+Above the fold | Key message + CTA visible without scrolling
+Page speed | Under 3 seconds (test with PageSpeed Insights)
+Mobile experience | 60%+ traffic is mobile — design mobile-first
+Single focus | One goal per page (no navigation distractions)
+Trust signals | Testimonials, logos, reviews, guarantees
+Form length | Fewer fields = higher conversion (test optimal)
+CTA | Clear, contrasting, action-oriented ("Get My Free Quote")
+Social proof | Near the CTA if possible
+
+Optimization process:
+Step | Action
+1 | Analyze current conversion rate and drop-off points (heatmaps, GA4 funnel)
+2 | Identify biggest friction point
+3 | Hypothesis: "Reducing form fields from 8 to 4 will increase submissions"
+4 | A/B test with tool (Google Optimize, Unbounce, VWO)
+5 | Run until statistical significance
+6 | Implement winner, move to next test
+
+"Small changes can have big impact. I've seen CTA button color changes lift conversions 15%, and form reduction (8→4 fields) lift by 40%. Test everything, assume nothing."`
+              }
+            ]
+          },
+          {
+            section: "SECTION 4: SEO",
+            items: [
+              {
+                id: "q25",
+                question: "25. How do you approach SEO for a new website?",
+                answer: `"I follow a phased approach:"
+Phase 1: Foundation (Month 1)
+Technical audit (crawlability, indexation, speed, mobile)
+Keyword research (prioritize by intent and competition)
+Site structure planning (URL hierarchy, internal linking)
+On-page basics (title tags, meta descriptions, headers)
+
+Phase 2: Content (Month 2-3)
+Create pillar content for primary keywords
+Build supporting content (blog posts, FAQs)
+Optimize existing pages for target keywords
+
+Phase 3: Authority (Month 3-6)
+Link building (outreach, guest posts, digital PR)
+Local SEO (if applicable — Google Business Profile)
+Technical improvements (Core Web Vitals)
+
+Phase 4: Scale & Optimize (Ongoing)
+Monitor rankings, traffic, conversions
+Update and refresh content
+Expand keyword targets
+Continue link building
+
+"SEO is a marathon, not a sprint. I set expectations with clients: Month 1-3 is foundation, Month 4-6 you'll see movement, Month 6-12 is when significant results come."`
+              },
+              {
+                id: "q26",
+                question: "26. What's the difference between on-page and off-page SEO?",
+                answer: `Type | What It Covers | Examples
+On-Page SEO | Everything ON your website you can control | Title tags, meta descriptions, headers (H1-H6), content, keywords, internal links, URL structure, images (alt text), page speed, mobile-friendliness
+Off-Page SEO | Everything OUTSIDE your website that affects rankings | Backlinks, domain authority, brand mentions, social signals, local citations, reviews
+
+"On-page is the foundation — if your content doesn't match search intent, no amount of backlinks will help. Off-page builds authority — Google trusts sites that other trusted sites link to.
+I typically spend 60% effort on on-page (especially content) and 40% on off-page (link building) for a new site. For established sites with good content, I flip that ratio."`
+              },
+              {
+                id: "q27",
+                question: "27. How do you approach link building?",
+                answer: `"I focus on quality over quantity — one link from a DA 60 site beats 50 links from DA 10 spam sites."
+My link building tactics:
+Tactic | How | Difficulty
+Content-driven (linkable assets) | Create stats, research, tools, infographics that people naturally link to | Medium
+Guest posting | Write valuable content for industry blogs with link back | Medium
+Digital PR | Newsworthy stories, data studies picked up by media | High
+Broken link building | Find broken links on relevant sites, offer your content as replacement | Medium
+Competitor backlink analysis | Find where competitors got links, pursue same sources | Medium
+Local/Industry directories | Get listed in relevant directories | Easy
+HARO (Help A Reporter Out) | Respond to journalist queries for links from news sites | Medium
+Partnerships | Supplier/client/partner links from existing relationships | Easy
+
+What I avoid:
+Paid link schemes (Google penalizes)
+PBNs (Private Blog Networks)
+Comment spam
+Low-quality directories
+Irrelevant sites (gambling sites linking to insurance site)
+
+"I track link building with Ahrefs or SEMrush — monitoring new/lost backlinks, referring domains, and Domain Rating trends monthly."`
+              },
+              {
+                id: "q28",
+                question: "28. What's your process for a technical SEO audit?",
+                answer: `"I check 10 core areas:"
+Area | What I Check | Tools
+1. Crawlability | Can Google crawl the site? Robots.txt blocking important pages? | Screaming Frog, GSC
+2. Indexation | Are pages indexed? Any index bloat or important pages missing? | GSC (Index Coverage), site:domain.com
+3. Site Architecture | URL structure, hierarchy, click depth (pages within 3 clicks) | Screaming Frog
+4. Page Speed | Core Web Vitals (LCP, FID, CLS), load time | PageSpeed Insights, GTmetrix
+5. Mobile-Friendliness | Responsive? Mobile usability issues? | GSC (Mobile Usability), Mobile-Friendly Test
+6. HTTPS | Secure? Mixed content issues? | Browser, SSL checker
+7. Duplicate Content | Canonical tags? Duplicate pages? | Screaming Frog, Siteliner
+8. Structured Data | Schema markup implemented? Errors? | Rich Results Test, GSC
+9. Internal Linking | Orphan pages? Link equity distribution? | Screaming Frog
+10. International (if applicable) | Hreflang tags correct? | Hreflang Tag Checker
+
+"I prioritize issues by impact: indexation problems first (if Google can't see it, nothing else matters), then speed and mobile, then refinements like schema."`
+              },
+              {
+                id: "q29",
+                question: "29. How do you use Google Search Console?",
+                answer: `"GSC is my primary SEO diagnostic tool. Key reports I use:"
+Report | What I Use It For
+Performance | Clicks, impressions, CTR, position by query and page — identify opportunities and wins
+Index Coverage | Are pages being indexed? Errors, warnings, excluded pages
+Sitemaps | Submit and monitor sitemap status
+Removals | Temporarily hide pages or see what's blocked
+Core Web Vitals | Mobile/desktop speed issues
+Mobile Usability | Mobile UX issues
+Links | Top linking sites, internal link distribution
+Manual Actions | Any Google penalties (critical!)
+Security Issues | Malware, hacking issues
+
+My weekly GSC routine:
+Check Performance — any ranking drops or gains?
+Check Index Coverage — any new errors?
+Review Search queries — new keyword opportunities?
+
+My monthly GSC routine:
+Deep dive into top 20 pages — CTR optimization opportunities
+Find pages ranking position 5-15 — push to page 1
+Check Core Web Vitals — any new issues?"`
+              },
+              {
+                id: "q30",
+                question: "30. How do you use Google Analytics 4 (GA4)?",
+                answer: `"GA4 is my source of truth for website behavior and conversions."
+Key reports I use:
+Report | Purpose
+Traffic Acquisition | Where users come from (channel, source/medium)
+User Acquisition | First touchpoint for new users
+Engagement → Pages | Top pages, time on page, scroll depth
+Conversions | Goal completions, conversion rate by channel
+Funnel Exploration | Where users drop off in the journey
+Path Exploration | How users navigate the site
+Retention | Are users coming back?
+Audiences | Build segments for analysis and remarketing
+
+My setup checklist for new GA4 property:
+Configure data streams (web, app if applicable)
+Set up conversion events (purchase, lead, sign-up)
+Enable enhanced measurement (scroll, outbound clicks, video)
+Link to Google Ads for conversion import
+Link to Search Console for organic data
+Set up custom events via GTM if needed
+Create key audiences for remarketing
+
+"I also build custom Explorations for specific analysis — like funnel drop-off by device, or conversion rate by landing page."`
+              },
+              {
+                id: "q31",
+                question: "31. What's the difference between GA4 and Universal Analytics?",
+                answer: `Aspect | Universal Analytics (UA) | GA4
+Data Model | Session-based (sessions, pageviews) | Event-based (everything is an event)
+Tracking | Cookies primarily | Cookies + machine learning (privacy-friendly)
+Cross-Device | Limited | Better (User ID, Google Signals)
+Reporting | Pre-built reports | Customizable Explorations
+Bounce Rate | Defined by single-page sessions | Replaced by Engagement Rate
+Goals | Goals + Ecommerce | Conversion Events
+Data Retention | Unlimited | Max 14 months (free)
+Machine Learning | Limited | Predictive metrics, anomaly detection
+BigQuery | Paid (GA360 only) | Free export
+
+"The biggest mindset shift is from sessions to events. In UA, we tracked 'pageviews.' In GA4, a pageview is just one event among many — scroll, click, video view, purchase are all events.
+I prefer GA4 now for its flexibility and better cross-device tracking, but clients need time to adapt because the interface is very different."`
+              },
+              {
+                id: "q32",
+                question: "32. How do you set up UTM tracking?",
+                answer: `"UTM parameters let me track exactly where traffic comes from beyond what GA4 auto-detects."
+The 5 UTM parameters:
+Parameter | Required | Example | Purpose
+utm_source | Yes | facebook, google, newsletter | Where traffic comes from
+utm_medium | Yes | cpc, email, social | Marketing medium
+utm_campaign | Yes | summer_sale, product_launch | Campaign name
+utm_term | No | business+loan | Paid keyword (for search)
+utm_content | No | video_ad, banner_a | Differentiate creatives/links
+
+Example URL:
+https://example.com/landing?utm_source=facebook&utm_medium=cpc&utm_campaign=q1_promo&utm_content=video_testimonial
+
+My naming conventions:
+Lowercase only (utm_source=Facebook ≠ utm_source=facebook in GA)
+No spaces (use underscores: summer_sale)
+Consistent structure across team
+Document in a master spreadsheet
+
+"I create UTM templates for every campaign and share with the team. Without consistent UTMs, your GA data is messy — you'll have 'facebook,' 'Facebook,' 'FB,' and 'fb' as separate sources."`
+              },
+              {
+                id: "q33",
+                question: "33. What's Google Tag Manager and how have you used it?",
+                answer: `"GTM is a tag management system — lets me add tracking codes without editing website code directly."
+What I use GTM for:
+Use Case | Tags
+Analytics | GA4 page view, custom events
+Ads tracking | Google Ads conversion, Facebook Pixel, LinkedIn Insight
+Remarketing | Google Ads remarketing tag, Meta Pixel custom audiences
+Custom tracking | Button clicks, form submissions, scroll depth, video engagement
+Third-party tools | Hotjar, Clarity, chat widgets
+
+Key concepts:
+Concept | Definition
+Tag | The code snippet that fires (e.g., GA4 event, FB Pixel)
+Trigger | The condition that fires the tag (e.g., page view, button click, form submit)
+Variable | Dynamic values used in tags/triggers (e.g., page URL, click text)
+
+Example setup — Track button clicks:
+Create trigger: Click → Some Clicks → Click Class contains "cta-button"
+Create tag: GA4 Event → Event name: "cta_click"
+Connect trigger to tag
+Test in Preview mode
+Publish
+
+"GTM is essential for any serious digital marketer. It lets me implement tracking in minutes rather than waiting days for developers. I also use it to deploy conversion tracking for Google and Facebook in one place."`
+              },
+              {
+                id: "q34",
+                question: "34. How do you approach content strategy?",
+                answer: `"I align content strategy with business goals and search intent:"
+Framework: Content Funnel
+Funnel Stage | Content Type | Goal | Keywords
+Awareness | Blog posts, guides, videos, infographics | Attract new visitors | Informational ("what is," "how to")
+Consideration | Comparison posts, case studies, webinars | Build trust, nurture | Commercial ("best," "vs," "review")
+Decision | Product pages, demos, testimonials, pricing | Convert | Transactional ("buy," "price," "near me")
+Retention | Email content, knowledge base, community | Retain customers | Support-related
+
+My content strategy process:
+Step | Action
+1 | Audit existing content (what's working, gaps)
+2 | Keyword research mapped to funnel stages
+3 | Competitive content analysis (what are they ranking for?)
+4 | Content calendar (topics, formats, frequency)
+5 | Create pillar + cluster structure (topic authority)
+6 | Produce and optimize (on-page SEO, UX)
+7 | Distribute (social, email, outreach)
+8 | Measure (traffic, rankings, conversions)
+9 | Update and refresh (evergreen content maintenance)
+
+"Content should serve both users and search engines. I start with what users actually search for (keyword research), create content that genuinely helps them (user-first), then optimize technically for SEO (search-friendly)."`
+              },
+              {
+                id: "q35",
+                question: "35. What metrics do you report to clients weekly? Monthly?",
+                answer: `Weekly Report (brief, action-oriented):
+Metric | Why
+Spend (actual vs budget) | Budget pacing
+Leads/Purchases | Primary KPI
+CPA/ROAS | Efficiency
+Top/bottom performers | Quick wins and issues
+Actions taken | What you did this week
+Next week's plan | What's coming
+
+Monthly Report (comprehensive):
+Section | Metrics
+Executive Summary | Key wins, challenges, recommendations
+Performance vs Goals | Spend, conversions, CPA, ROAS vs target
+Channel Breakdown | Performance by Google, Meta, SEO, etc.
+Campaign Breakdown | Top/bottom campaigns
+Audience Insights | What's working, what's not
+Creative Performance | Top ads, fatigue signals
+SEO (if applicable) | Rankings, traffic, backlinks
+Conversion Analysis | Funnel, landing page performance
+Competitor Update | Any market changes
+Recommendations | What to do next month
+Tests & Learnings | What we tested, results
+
+"I tailor depth to client needs. Some want a 1-page summary, others want 20 pages of detail. The key is: don't just report numbers — explain what they mean and what we're doing about it."`
+              }
+            ]
+          }
+        ];
+
+        /**
+         * Smart Text Highlighter
+         */
+        const HighlightedText = ({ text, searchTerms }) => {
+          if (!searchTerms.length || !text) return <>{text}</>;
+          const escapedTerms = searchTerms
+            .filter(term => term.length > 0)
+            .map(term => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+          if (!escapedTerms.length) return <>{text}</>;
+          const regex = new RegExp(`(${escapedTerms.join('|')})`, 'gi');
+          const parts = text.split(regex);
+          return (
+            <>
+              {parts.map((part, i) => 
+                regex.test(part) ? (
+                  <mark key={i} className="bg-yellow-200 text-slate-900 px-0.5 rounded-sm shadow-sm">{part}</mark>
+                ) : part
+              )}
+            </>
+          );
+        };
+
+        /**
+         * Smart Component to render structured data from raw strings
+         */
+        const SmartRenderer = ({ content, searchTerms }) => {
+          const lines = content.split('\n');
+          const elements = [];
+          let tableRows = [];
+
+          const flushTable = (key) => {
+            if (tableRows.length > 0) {
+              elements.push(
+                <div key={`table-${key}`} className="my-6 overflow-hidden rounded-xl border border-slate-200 bg-white">
+                  <table className="w-full text-sm border-collapse">
+                    <thead>
+                      <tr className="bg-slate-50 border-b border-slate-200">
+                        {tableRows[0].map((cell, idx) => (
+                          <th key={idx} className="p-3 font-semibold text-slate-700 text-left">
+                            <HighlightedText text={cell.trim()} searchTerms={searchTerms} />
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {tableRows.slice(1).map((row, rIdx) => (
+                        <tr key={rIdx} className="hover:bg-slate-50/50 transition-colors">
+                          {row.map((cell, cIdx) => (
+                            <td key={cIdx} className="p-3 text-slate-600">
+                              <HighlightedText text={cell.trim()} searchTerms={searchTerms} />
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              );
+              tableRows = [];
+            }
+          };
+
+          lines.forEach((line, index) => {
+            if (line.includes('|')) {
+              tableRows.push(line.split('|'));
+              return;
+            } else {
+              flushTable(index);
+            }
+
+            if (line.toLowerCase().startsWith('formula:')) {
+              elements.push(
+                <div key={index} className="my-4 bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-xl">
+                  <div className="text-xs font-bold text-blue-600 uppercase tracking-widest mb-1 flex items-center gap-2">
+                    <i data-lucide="trending-up" className="w-3.5 h-3.5"></i> Calculation
+                  </div>
+                  <div className="text-blue-900 font-mono text-lg font-bold">
+                    <HighlightedText text={line} searchTerms={searchTerms} />
+                  </div>
+                </div>
+              );
+              return;
+            }
+
+            if (line.toLowerCase().startsWith('example:')) {
+              elements.push(
+                <div key={index} className="mt-4 mb-2 text-xs font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2">
+                  <i data-lucide="lightbulb" className="w-3.5 h-3.5"></i> Practical Example
+                </div>
+              );
+              return;
+            }
+
+            if (line.toLowerCase().includes('follow-up')) {
+              elements.push(
+                <div key={index} className="mt-8 mb-4 bg-purple-50 p-4 rounded-xl border border-purple-100 flex gap-4">
+                  <div className="bg-purple-500 text-white p-2 rounded-lg h-fit">
+                    <i data-lucide="message-square" className="w-[18px] h-[18px]"></i>
+                  </div>
+                  <div>
+                    <div className="text-xs font-bold text-purple-600 uppercase mb-1">Potential Interview Question</div>
+                    <p className="text-purple-900 font-semibold italic">
+                      <HighlightedText text={line} searchTerms={searchTerms} />
+                    </p>
+                  </div>
+                </div>
+              );
+              return;
+            }
+
+            if (line.trim().startsWith('"')) {
+              elements.push(
+                <blockquote key={index} className="my-4 border-l-2 border-slate-300 pl-4 italic text-slate-600">
+                  <HighlightedText text={line} searchTerms={searchTerms} />
+                </blockquote>
+              );
+              return;
+            }
+
+            if (line.trim()) {
+              elements.push(
+                <p key={index} className="mb-2 text-slate-700 leading-relaxed">
+                  <HighlightedText text={line} searchTerms={searchTerms} />
+                </p>
+              );
+            } else {
+              elements.push(<div key={index} className="h-4" />);
+            }
+          });
+
+          flushTable('end');
+          return <div className="space-y-1">{elements}</div>;
+        };
+
+        function App() {
+          const [searchTerm, setSearchTerm] = useState('');
+          const [isSidebarOpen, setSidebarOpen] = useState(false);
+          const [activeId, setActiveId] = useState(null);
+
+          useEffect(() => {
+            // Trigger Lucide icons rendering after component update
+            if (typeof lucide !== 'undefined') {
+              lucide.createIcons();
+            }
+          });
+
+          const searchKeywords = useMemo(() => {
+            return searchTerm.trim().split(/\s+/).filter(t => t.length > 0);
+          }, [searchTerm]);
+
+          const filteredData = useMemo(() => {
+            if (!searchTerm.trim()) return STUDY_DATA;
+            return STUDY_DATA.map(section => ({
+              ...section,
+              items: section.items.filter(item => {
+                const content = (item.question + ' ' + item.answer).toLowerCase();
+                return searchKeywords.every(k => content.includes(k.toLowerCase()));
+              })
+            })).filter(section => section.items.length > 0);
+          }, [searchTerm, searchKeywords]);
+
+          const scrollToSection = (id) => {
+            const el = document.getElementById(id);
+            if (el) {
+              const offset = 100;
+              const bodyRect = document.body.getBoundingClientRect().top;
+              const elementRect = el.getBoundingClientRect().top;
+              const elementPosition = elementRect - bodyRect;
+              const offsetPosition = elementPosition - offset;
+              window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+              setSidebarOpen(false);
+              setActiveId(id);
+            }
+          };
+
+          return (
+            <div className="min-h-screen bg-white flex flex-col font-sans text-slate-900">
+              <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+                <div className="max-w-screen-2xl mx-auto px-6 h-16 flex items-center gap-6">
+                  <button onClick={() => setSidebarOpen(true)} className="lg:hidden p-2 -ml-2 hover:bg-slate-100 rounded-lg">
+                    <i data-lucide="menu" className="w-5 h-5"></i>
+                  </button>
+                  
+                  <div className="flex items-center gap-3 min-w-max">
+                    <div className="w-8 h-8 bg-slate-900 rounded-lg flex items-center justify-center text-white">
+                        <i data-lucide="book" className="w-4 h-4"></i>
+                    </div>
+                    <span className="font-bold text-lg tracking-tight hidden sm:inline">MarketerWiki</span>
+                  </div>
+
+                  <div className="flex-1 relative group">
+                    <i data-lucide="search" className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-blue-500 transition-colors w-[18px] h-[18px]"></i>
+                    <input
+                      type="text"
+                      placeholder="Search concepts, formulas, or strategies..."
+                      className="w-full pl-11 pr-4 py-2.5 bg-slate-100 border-2 border-transparent focus:border-blue-500 focus:bg-white rounded-2xl outline-none transition-all text-sm font-medium"
+                      value={searchTerm}
+                      onChange={(e) => setSearchTerm(e.target.value)}
+                    />
+                  </div>
+                </div>
+              </header>
+
+              <div className="max-w-screen-2xl mx-auto w-full flex-1 flex">
+                <aside className={`
+                  fixed inset-y-0 left-0 z-[60] w-80 bg-white border-r border-slate-200 p-6 
+                  transform transition-transform lg:sticky lg:top-16 lg:h-[calc(100vh-64px)] lg:translate-x-0
+                  ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'}
+                `}>
+                  <div className="flex items-center justify-between mb-8 lg:hidden">
+                    <span className="font-bold text-xl">Sections</span>
+                    <button onClick={() => setSidebarOpen(false)} className="p-2 hover:bg-slate-100 rounded-lg">
+                        <i data-lucide="x" className="w-5 h-5"></i>
+                    </button>
+                  </div>
+
+                  <nav className="space-y-8 overflow-y-auto pr-2 h-full lg:h-[calc(100vh-140px)]">
+                    {STUDY_DATA.map((section) => (
+                      <div key={section.section}>
+                        <h4 className="text-[11px] font-black text-slate-900 uppercase tracking-[0.15em] mb-4 px-3 bg-slate-50 py-1.5 rounded-lg border border-slate-100">
+                          {section.section.split(':')[1].trim()}
+                        </h4>
+                        <div className="space-y-1.5">
+                          {section.items.map((item) => (
+                            <button
+                              key={item.id}
+                              onClick={() => scrollToSection(item.id)}
+                              className={`
+                                w-full text-left px-3 py-2.5 rounded-xl text-[13px] font-semibold transition-all flex items-start gap-2.5 group
+                                ${activeId === item.id ? 'bg-blue-50 text-blue-700' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'}
+                              `}
+                            >
+                              <span className="flex-shrink-0 opacity-60 tabular-nums">
+                                {item.question.split('. ')[0]})
+                              </span>
+                              <span className="leading-relaxed break-words">
+                                {item.question.split('. ')[1]}
+                              </span>
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </nav>
+                </aside>
+
+                <main className="flex-1 px-6 lg:px-16 py-12">
+                  {filteredData.length === 0 ? (
+                    <div className="flex flex-col items-center justify-center py-32 text-center">
+                      <div className="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center mb-6">
+                        <i data-lucide="search" className="text-slate-300 w-8 h-8"></i>
+                      </div>
+                      <h3 className="text-xl font-bold text-slate-900">No results found for "{searchTerm}"</h3>
+                      <p className="text-slate-500 mt-2">Try different keywords or check your spelling.</p>
+                      <button onClick={() => setSearchTerm('')} className="mt-6 px-6 py-2 bg-slate-900 text-white rounded-xl text-sm font-bold hover:bg-slate-800 transition-colors">
+                        Clear search
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="max-w-3xl mx-auto space-y-24">
+                      {filteredData.map((section) => (
+                        <div key={section.section} className="space-y-12">
+                          <div className="border-b-2 border-slate-900 pb-4 inline-block">
+                            <h2 className="text-xs font-black text-slate-900 uppercase tracking-widest">{section.section}</h2>
+                          </div>
+
+                          <div className="space-y-20">
+                            {section.items.map((item) => (
+                              <article key={item.id} id={item.id} className="scroll-mt-24 group">
+                                <header className="mb-6">
+                                  <div className="flex items-center gap-2 text-blue-600 mb-2 font-mono text-xs font-bold">
+                                    <i data-lucide="hash" className="w-3.5 h-3.5"></i> Question {item.question.split('.')[0]}
+                                  </div>
+                                  <h3 className="text-3xl font-black text-slate-900 tracking-tight leading-[1.1]">
+                                    <HighlightedText text={item.question.split('. ')[1]} searchTerms={searchKeywords} />
+                                  </h3>
+                                </header>
+
+                                <div className="border-l-4 border-slate-100 pl-8 ml-1 py-1">
+                                  <SmartRenderer content={item.answer} searchTerms={searchKeywords} />
+                                </div>
+                              </article>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </main>
+              </div>
+
+              {isSidebarOpen && <div className="fixed inset-0 bg-slate-900/20 backdrop-blur-sm z-50 lg:hidden" onClick={() => setSidebarOpen(false)} />}
+            </div>
+          );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
